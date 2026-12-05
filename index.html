@@ -330,14 +330,58 @@ section.block#experience { padding-bottom: 96px; }
 
 /* Research interests */
 section.block#interests { padding-top: 88px; }
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.pillar { background: #fff; border: 1px solid #E6E2D8; border-top: 5px solid #C1E3D4; border-radius: 14px; padding: 28px 26px; }
-.pillar:nth-child(2) { border-top-color: #3268C0; } .pillar:nth-child(3) { border-top-color: #DDEBD0; }
-.pillar .num { font: 400 2rem/1 var(--display); color: #24519B; margin-bottom: 12px; }
-.pillar h3 { font: 700 1.08rem/1.35 var(--body); margin-bottom: 8px; color: #242321; }
-.pillar p { margin: 0 0 12px; color: #5C5A56; font-size: .94rem; }
-.pillar ul { margin: 0; padding-left: 18px; color: #242321; font-size: .9rem; }
-.pillar li { margin-bottom: 6px; } .pillar li::marker { color: #3268C0; }
+.temple-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.temple { --stone: #CFCAC0; --stone-d: #B9B3A7; max-width: 560px; width: 100%; justify-self: center; }
+.roof { position: relative; height: 104px; background: linear-gradient(180deg, #D9D4CA, var(--stone)); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; place-items: end center; padding-bottom: 16px; }
+.roof span { font: 400 1.1rem/1.2 var(--display); color: #242321; text-align: center; max-width: 60%; }
+.entab { height: 16px; margin: 6px 4%; background: var(--stone-d); border-radius: 3px; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7%; padding: 0 7%; }
+.col { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .4s; }
+.col:focus-visible { outline: 2px solid var(--c); outline-offset: 6px; border-radius: 8px; }
+.capital, .cbase { height: 14px; margin: 0 -14%; border-radius: 6px 6px 2px 2px; background: var(--soft); transition: background .45s; }
+.cbase { border-radius: 2px 2px 6px 6px; height: 16px; }
+.capital::after, .cbase::before { content: ""; display: block; height: 5px; margin: 0 8%; background: var(--soft); filter: brightness(.94); }
+.capital::after { transform: translateY(14px); } .cbase::before { transform: translateY(-5px); }
+.shaft { position: relative; overflow: hidden; height: 290px; margin: 5px 0; padding: 22px 10px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 14%, rgba(255,255,255,.35) 14% 16%), var(--soft); color: #242321; transition: background .45s, color .45s; }
+.shaft::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 72%, #000)); transform: translateY(100%); transition: transform .6s cubic-bezier(.2, .7, .2, 1); z-index: 0; }
+.shaft > * { position: relative; z-index: 1; }
+.cicon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.6); transition: background .45s, transform .5s; }
+.cicon svg { width: 28px; height: 28px; fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .45s; }
+.cnum { font: 400 1.5rem/1 var(--display); color: var(--c); transition: color .45s; }
+.ctitle { font: 700 .92rem/1.3 var(--body); }
+.step1 { height: 16px; margin: 0 2%; background: var(--stone-d); border-radius: 3px; }
+.step2 { height: 18px; margin-top: 5px; background: var(--stone); border-radius: 3px; }
+.col.is-on { transform: translateY(-10px); }
+.col.is-on .capital, .col.is-on .cbase, .col.is-on .capital::after, .col.is-on .cbase::before { background: var(--c); }
+.col.is-on .shaft { color: #fff; }
+.col.is-on .shaft::after { transform: translateY(0); }
+.col.is-on .cicon { background: rgba(255,255,255,.16); transform: rotate(-6deg); }
+.col.is-on .cicon svg { stroke: #fff; }
+.col.is-on .cnum { color: #fff; }
+.cols:hover .col:not(:hover):not(.is-on) { filter: saturate(.7); }
+
+.pdetail { position: relative; background: #fff; border: 1px solid #E6E2D8; border-radius: 18px; padding: 30px 30px 34px; min-height: 330px; overflow: hidden; }
+.pd { animation: pdIn .5s ease both; }
+.pd-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.pd-num { font: 400 2.4rem/1 var(--display); color: var(--c); }
+.pd h3 { font: 700 1.2rem/1.3 var(--body); margin: 0; color: #242321; }
+.pd p { color: #5C5A56; margin: 0 0 16px; }
+.pd ul { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 9px; font-size: .94rem; }
+.pd li { position: relative; padding-left: 20px; }
+.pd li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--c); }
+.pd em { color: #5C5A56; }
+.pcta { font-weight: 700; font-size: .92rem; color: var(--c); text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+.pcta span { display: inline-block; transition: transform .3s; } .pcta:hover span { transform: translateX(5px); }
+.ptimer { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #F1EFE8; }
+.ptimer span { display: block; height: 100%; width: 0; background: var(--tc, #3268C0); }
+.ptimer.run span { animation: ptime var(--cycle, 3800ms) linear forwards; }
+.temple-wrap.paused .ptimer span { animation-play-state: paused; }
+@keyframes ptime { to { width: 100%; } }
+@keyframes pdIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .temple-wrap { grid-template-columns: 1fr; gap: 28px; } .pdetail { min-height: 0; } }
+@media (max-width: 520px) { .shaft { height: 240px; padding: 16px 4px; } .ctitle { font-size: .76rem; } .cicon { width: 38px; height: 38px; } .roof { height: 80px; } .roof span { font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .col, .shaft::after, .cicon, .pd { transition: none; animation: none; } }
 .toolstrip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 32px; }
 .toolstrip span { font-size: .84rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #E6E2D8; color: #242321; }
 .toolstrip .tl { background: #242321; color: #fff; border-color: #242321; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
@@ -412,25 +456,51 @@ section.block#interests { padding-top: 88px; }
         <h2>Three questions I work on</h2>
         <p>How Nepal and other mountain regions can build clean, local and resilient energy systems, and what that takes in engineering, environmental and policy terms.</p>
       </div>
-      <div class="pillars">
-        <article class="pillar">
-          <div class="num">01</div>
-          <h3>Decentralised, storage-backed energy systems</h3>
-          <p>Designing and sizing local systems that absorb variable renewable and surplus hydropower: second-life batteries, hybrid systems and municipal energy plans.</p>
-          <ul><li>Second-life EV battery storage (Journal of Energy Storage)</li><li>Review of hybrid renewable systems (Global Energy Interconnection)</li><li>Solar irrigation and municipal energy plans</li></ul>
-        </article>
-        <article class="pillar">
-          <div class="num">02</div>
-          <h3>Power-to-X and green hydrogen</h3>
-          <p>Turning surplus electricity into hydrogen and fertiliser, and understanding how electrolysers interact with the electricity markets that power them.</p>
-          <ul><li>Green hydrogen and green urea stock-taking for AEPC</li><li>PEM fuel cell humidification experiments, Kathmandu University</li><li>Ongoing: electrolyser economics in European day-ahead electricity markets</li></ul>
-        </article>
-        <article class="pillar">
-          <div class="num">03</div>
-          <h3>Environment, waste and climate policy</h3>
-          <p>Judging energy projects on their environmental and social results: emissions, waste, carbon pricing and who benefits.</p>
-          <ul><li>Waste-to-energy with IPCC-based GHG accounting</li><li>Carbon pricing and carbon finance for Nepal (UNDP)</li><li>Energy access and climate shocks (Energy Policy)</li></ul>
-        </article>
+      <div class="temple-wrap">
+        <div class="temple">
+          <div class="roof"><span>Clean, local and resilient energy</span></div>
+          <div class="entab" aria-hidden="true"></div>
+          <div class="cols" role="group" aria-label="Research pillars">
+          <button class="col is-on" type="button" style="--c: #1F6A5A; --soft: #BFE0D3;" data-i="0" aria-controls="pd0" aria-pressed="true">
+            <span class="capital" aria-hidden="true"></span>
+            <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="28" height="20" rx="3"/><path d="M36 20h4v8h-4"/><path d="M22 18l-5 7h7l-4 7"/></svg></span><span class="cnum">01</span><span class="ctitle">Decentralised, storage-backed energy systems</span></span>
+            <span class="cbase" aria-hidden="true"></span>
+          </button>
+          <button class="col" type="button" style="--c: #24519B; --soft: #BCD2F0;" data-i="1" aria-controls="pd1" aria-pressed="false">
+            <span class="capital" aria-hidden="true"></span>
+            <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="8"/><circle cx="33" cy="24" r="8"/><path d="M23 24h2"/><path d="M12 21v6M18 21v6M12 24h6"/><path d="M30 21v6M36 21v6M30 24h6"/></svg></span><span class="cnum">02</span><span class="ctitle">Power-to-X and green hydrogen</span></span>
+            <span class="cbase" aria-hidden="true"></span>
+          </button>
+          <button class="col" type="button" style="--c: #5C6B1F; --soft: #DCE5B8;" data-i="2" aria-controls="pd2" aria-pressed="false">
+            <span class="capital" aria-hidden="true"></span>
+            <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 28"/><path d="M10 38L28 20"/></svg></span><span class="cnum">03</span><span class="ctitle">Environment, waste and climate policy</span></span>
+            <span class="cbase" aria-hidden="true"></span>
+          </button>
+          </div>
+          <div class="step1" aria-hidden="true"></div>
+          <div class="step2" aria-hidden="true"></div>
+        </div>
+        <div class="pdetail" aria-live="polite">
+          <div class="pd is-on" id="pd0" style="--c: #1F6A5A;">
+            <div class="pd-head"><span class="pd-num">01</span><h3>Decentralised, storage-backed energy systems</h3></div>
+            <p>Designing and sizing local systems that absorb variable renewables and surplus hydropower.</p>
+            <ul><li>Second-life EV battery storage <em>(Journal of Energy Storage)</em></li><li>Review of hybrid renewable systems <em>(Global Energy Interconnection)</em></li><li>Solar irrigation and municipal energy plans</li></ul>
+            <a class="pcta" href="publications/" target="_blank" rel="noopener">See the papers <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="pd" id="pd1" style="--c: #24519B;" hidden>
+            <div class="pd-head"><span class="pd-num">02</span><h3>Power-to-X and green hydrogen</h3></div>
+            <p>Turning surplus electricity into hydrogen and fertiliser, and understanding how electrolysers interact with the electricity markets that power them.</p>
+            <ul><li>Green hydrogen and green urea stock-taking for AEPC</li><li>PEM fuel cell humidification experiments, Kathmandu University</li><li>Ongoing: electrolyser economics in European day-ahead markets</li></ul>
+            <a class="pcta" href="#work">See the hydrogen work <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="pd" id="pd2" style="--c: #5C6B1F;" hidden>
+            <div class="pd-head"><span class="pd-num">03</span><h3>Environment, waste and climate policy</h3></div>
+            <p>Judging energy projects on their environmental and social results: emissions, waste, carbon pricing and who benefits.</p>
+            <ul><li>Waste-to-energy with IPCC-based GHG accounting</li><li>Carbon pricing and carbon finance for Nepal <em>(UNDP)</em></li><li>Energy access and climate shocks <em>(Energy Policy)</em></li></ul>
+            <a class="pcta" href="#work">See the policy work <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="ptimer" aria-hidden="true"><span></span></div>
+        </div>
       </div>
       <div class="toolstrip" aria-label="Tools and methods">
         <span class="tl">Tools &amp; methods</span>
@@ -685,6 +755,37 @@ section.block#interests { padding-top: 88px; }
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { restartBar(); start(); } else stop(); }, { threshold: 0.3 }).observe(slider);
   }
   reset(); start();
+})();
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.temple-wrap'); if (!wrap) return;
+  var cols = Array.prototype.slice.call(wrap.querySelectorAll('.col'));
+  var pds = Array.prototype.slice.call(wrap.querySelectorAll('.pd'));
+  var timer = wrap.querySelector('.ptimer');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DELAY = 3800, cur = 0, t = null, paused = false, visible = true;
+  wrap.style.setProperty('--cycle', DELAY + 'ms');
+  function show(i) {
+    cur = i;
+    cols.forEach(function (c, k) { c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    pds.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('is-on', k === i); if (k === i) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; } });
+    timer.style.setProperty('--tc', getComputedStyle(cols[i]).getPropertyValue('--c'));
+    timer.classList.remove('run'); void timer.offsetWidth; if (!paused && !reduce) timer.classList.add('run');
+  }
+  function start() { stop(); if (!paused && visible && !reduce) t = setInterval(function () { show((cur + 1) % cols.length); }, DELAY); }
+  function stop() { clearInterval(t); t = null; }
+  cols.forEach(function (c, k) {
+    c.addEventListener('mouseenter', function () { show(k); });
+    c.addEventListener('focus', function () { show(k); });
+    c.addEventListener('click', function () { show(k); });
+  });
+  wrap.addEventListener('mouseenter', function () { paused = true; stop(); wrap.classList.add('paused'); });
+  wrap.addEventListener('mouseleave', function () { paused = false; wrap.classList.remove('paused'); show(cur); start(); });
+  wrap.addEventListener('focusin', function () { paused = true; stop(); });
+  wrap.addEventListener('focusout', function () { paused = false; start(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { show(cur); start(); } else stop(); }, { threshold: 0.3 }).observe(wrap);
+  show(0); start();
 })();
 </script>
 </body>
