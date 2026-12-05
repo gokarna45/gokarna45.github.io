@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gokarna Bahadur Thapa</title>
-<meta name="description" content="Gokarna Bahadur Thapa: mechanical engineer working on energy systems, energy storage and climate policy in Nepal.">
+<meta name="description" content="Gokarna Bahadur Thapa: mechanical engineer working on decentralised energy systems, energy storage, green hydrogen and climate policy in Nepal.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Gokarna Bahadur Thapa">
 <meta property="og:title" content="Gokarna Bahadur Thapa">
-<meta property="og:description" content="Gokarna Bahadur Thapa: mechanical engineer working on energy systems, energy storage and climate policy in Nepal.">
+<meta property="og:description" content="Gokarna Bahadur Thapa: mechanical engineer working on decentralised energy systems, energy storage, green hydrogen and climate policy in Nepal.">
 <meta property="og:url" content="https://gokarna3.com.np/">
 <meta property="og:image" content="https://gokarna3.com.np/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -327,6 +327,26 @@ section.block#experience { padding-bottom: 96px; }
   #work .w-prev { left: -6px; } #work .w-next { right: -6px; }
 }
 @media (prefers-reduced-motion: reduce) { #work .cards .card { transition: none; } }
+
+/* Research interests */
+section.block#interests { padding-top: 88px; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pillar { background: #fff; border: 1px solid #E6E2D8; border-top: 5px solid #C1E3D4; border-radius: 14px; padding: 28px 26px; }
+.pillar:nth-child(2) { border-top-color: #3268C0; } .pillar:nth-child(3) { border-top-color: #DDEBD0; }
+.pillar .num { font: 400 2rem/1 var(--display); color: #24519B; margin-bottom: 12px; }
+.pillar h3 { font: 700 1.08rem/1.35 var(--body); margin-bottom: 8px; color: #242321; }
+.pillar p { margin: 0 0 12px; color: #5C5A56; font-size: .94rem; }
+.pillar ul { margin: 0; padding-left: 18px; color: #242321; font-size: .9rem; }
+.pillar li { margin-bottom: 6px; } .pillar li::marker { color: #3268C0; }
+.toolstrip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 32px; }
+.toolstrip span { font-size: .84rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #E6E2D8; color: #242321; }
+.toolstrip .tl { background: #242321; color: #fff; border-color: #242321; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
+.card .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.card .skills span { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #F1EFE8; color: #4A4844; }
+.ongoing { max-width: 620px; margin: 26px auto 0; color: #5C5A56; font-size: .95rem; }
+.ongoing strong { color: #242321; }
+.foot3 .lang { color: #BDBDBD; font-size: .85rem; font-weight: 400; margin-top: 14px; }
+@media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -337,6 +357,7 @@ section.block#experience { padding-bottom: 96px; }
     <nav aria-label="Main">
       <ul>
         <li><a href="about-me/" target="_blank" rel="noopener">About</a></li>
+        <li><a href="#interests">Research</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="publications/" target="_blank" rel="noopener">Publications</a></li>
         <li><a href="education-and-experience/" target="_blank" rel="noopener">Education &amp; experience</a></li>
@@ -351,10 +372,11 @@ section.block#experience { padding-bottom: 96px; }
     <div class="wrap">
       <div>
         <h1>Gokarna Bahadur Thapa</h1>
-        <a class="tagline" href="about-me/" target="_blank" rel="noopener">Energy, Climate &amp; Communities</a>
+        <a class="tagline" href="about-me/" target="_blank" rel="noopener">Decentralised energy systems for a just transition</a>
         <p class="lede">
-          Hi, I’m Gokarna, a Mechanical Engineer working at the intersection of energy, climate policy
-          and sustainable development. I currently coordinate the BEACON project at Prakriti Resources Centre.
+          Hi, I’m Gokarna, a Mechanical Engineer who models, designs and optimises local clean-energy systems:
+          energy storage, green hydrogen and waste-to-energy. I bring that engineering into Nepal’s energy and
+          climate policy, and currently coordinate the BEACON project at Prakriti Resources Centre.
         </p>
         <div class="actions">
           <a class="btn dark" href="about-me/" target="_blank" rel="noopener">About me</a>
@@ -382,6 +404,41 @@ section.block#experience { padding-bottom: 96px; }
   </div>
 
 
+
+  <section class="block" id="interests">
+    <div class="wrap">
+      <div class="title">
+        <div class="label">Research interests</div>
+        <h2>Three questions I work on</h2>
+        <p>How Nepal and other mountain regions can build clean, local and resilient energy systems, and what that takes in engineering, environmental and policy terms.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="num">01</div>
+          <h3>Decentralised, storage-backed energy systems</h3>
+          <p>Designing and sizing local systems that absorb variable renewable and surplus hydropower: second-life batteries, hybrid systems and municipal energy plans.</p>
+          <ul><li>Second-life EV battery storage (Journal of Energy Storage)</li><li>Review of hybrid renewable systems (Global Energy Interconnection)</li><li>Solar irrigation and municipal energy plans</li></ul>
+        </article>
+        <article class="pillar">
+          <div class="num">02</div>
+          <h3>Power-to-X and green hydrogen</h3>
+          <p>Turning surplus electricity into hydrogen and fertiliser, and understanding how electrolysers interact with the electricity markets that power them.</p>
+          <ul><li>Green hydrogen and green urea stock-taking for AEPC</li><li>PEM fuel cell humidification experiments, Kathmandu University</li><li>Ongoing: electrolyser economics in European day-ahead electricity markets</li></ul>
+        </article>
+        <article class="pillar">
+          <div class="num">03</div>
+          <h3>Environment, waste and climate policy</h3>
+          <p>Judging energy projects on their environmental and social results: emissions, waste, carbon pricing and who benefits.</p>
+          <ul><li>Waste-to-energy with IPCC-based GHG accounting</li><li>Carbon pricing and carbon finance for Nepal (UNDP)</li><li>Energy access and climate shocks (Energy Policy)</li></ul>
+        </article>
+      </div>
+      <div class="toolstrip" aria-label="Tools and methods">
+        <span class="tl">Tools &amp; methods</span>
+        <span>LEAP</span><span>MAED</span><span>HOMER Pro</span><span>Python</span><span>Machine learning (DML)</span><span>MATLAB/Simulink</span><span>Techno-economics (NPV, IRR, LCOH)</span><span>Life cycle assessment</span><span>IPCC GHG accounting</span><span>CFD</span>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="work">
     <div class="grad-band"><h2>Selected work</h2></div>
     <div class="wrap">
@@ -393,46 +450,53 @@ section.block#experience { padding-bottom: 96px; }
         <div class="w-viewport">
         <div class="cards" id="workTrack" aria-live="polite">
         <article class="card">
-          <span class="tag">Climate &amp; energy</span>
-          <h3>BEACON: community and national energy resilience</h3>
-          <p>Coordinating a project funded by Bread for the World that links recommendations for 100% renewable energy in Nepal’s NDC 3.0 with a community energy transition plan in Melamchi Municipality.</p>
-          <div class="meta">Prakriti Resources Centre · 2026–</div>
+          <span class="tag">Energy storage</span>
+          <h3>Second-life EV batteries for surplus hydropower</h3>
+          <p>Assessed how used electric-vehicle batteries could store Nepal’s spilled wet-season hydropower and support a decentralised, storage-backed grid.</p>
+          <div class="skills"><span>Energy storage</span><span>Techno-economics</span><span>Python</span></div>
+          <div class="meta">Journal of Energy Storage, 2026 · <a href="https://doi.org/10.1016/j.est.2026.121308" target="_blank" rel="noopener">doi</a></div>
         </article>
         <article class="card">
-          <span class="tag">Waste-to-energy</span>
-          <h3>Bio-CNG feasibility for six municipalities</h3>
-          <p>Led the winning technical proposal, then designed 10–50 TPD anaerobic-digestion plants producing about 4.7 t/day of Bio-CNG to replace LPG, with IRR/NPV and IPCC-based GHG models.</p>
+          <span class="tag">Power-to-X</span>
+          <h3>Green hydrogen and green urea for Nepal</h3>
+          <p>Contributed technical inputs on fertiliser, industry and transport, and modelled 100 MW hydrogen and 150 MW green-urea plants: 14,048 t H₂ and 211,680 t urea per year.</p>
+          <div class="skills"><span>Electrolysis</span><span>Plant sizing</span><span>LCOH</span></div>
+          <div class="meta">AEPC</div>
+        </article>
+        <article class="card">
+          <span class="tag">Decentralised energy</span>
+          <h3>Bio-CNG plants for six municipalities</h3>
+          <p>Led the winning technical proposal, then designed decentralised 10–50 TPD anaerobic-digestion plants producing about 4.7 t/day of Bio-CNG to replace LPG.</p>
+          <div class="skills"><span>Plant design</span><span>IRR/NPV</span><span>IPCC GHG accounting</span></div>
           <div class="meta">AEPC · World Bank MGEAP · GCF pipeline</div>
         </article>
         <article class="card">
-          <span class="tag">Green hydrogen</span>
-          <h3>Stock-taking of green hydrogen in Nepal</h3>
-          <p>Contributed technical inputs across fertiliser, industry and transport, and modelled 100 MW hydrogen and 150 MW green-urea plants: 14,048 t H₂ and 211,680 t urea per year.</p>
-          <div class="meta">AEPC</div>
+          <span class="tag">Energy & climate</span>
+          <h3>Energy access and climate shocks in the Himalaya</h3>
+          <p>Double machine learning study of 8,083 households in four Hindu Kush Himalaya basins: clean energy raises everyday welfare, but on its own does not protect it under severe climate shocks.</p>
+          <div class="skills"><span>Machine learning</span><span>Econometrics</span><span>Energy access</span></div>
+          <div class="meta">Energy Policy, 2027 · <a href="https://doi.org/10.1016/j.enpol.2026.115753" target="_blank" rel="noopener">doi</a></div>
         </article>
         <article class="card">
           <span class="tag">Energy modelling</span>
           <h3>Energy efficiency action plan 2026–2035</h3>
           <p>Built a LEAP demand model for Nepal’s residential, commercial, industrial and transport sectors to project demand and quantify savings under efficiency and electrification scenarios.</p>
+          <div class="skills"><span>LEAP</span><span>Scenario analysis</span><span>Demand modelling</span></div>
           <div class="meta">AEPC · LEAP</div>
         </article>
         <article class="card">
           <span class="tag">Climate policy</span>
           <h3>National carbon pricing policy</h3>
           <p>Supported analysis of carbon tax, ETS and hybrid options across energy, IPPU, waste and AFOLU, including a USD 1/tCO₂e tax projected to raise NPR 1.48 billion a year.</p>
+          <div class="skills"><span>Carbon pricing</span><span>Fiscal modelling</span><span>MRV</span></div>
           <div class="meta">UNDP</div>
         </article>
         <article class="card">
-          <span class="tag">Research</span>
-          <h3>Second-life EV batteries for surplus hydropower</h3>
-          <p>Assessed how used electric-vehicle batteries could store Nepal’s surplus hydropower. Published in the Journal of Energy Storage.</p>
-          <div class="meta">Journal of Energy Storage, 2026 · <a href="https://doi.org/10.1016/j.est.2026.121308" target="_blank" rel="noopener">doi</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Research</span>
-          <h3>Energy access and climate shocks in the Himalaya</h3>
-          <p>Double machine learning study of 8,083 households in four Hindu Kush Himalaya basins: clean energy raises everyday welfare, but on its own does not protect it under severe climate shocks.</p>
-          <div class="meta">Energy Policy, 2027 · <a href="https://doi.org/10.1016/j.enpol.2026.115753" target="_blank" rel="noopener">doi</a></div>
+          <span class="tag">Community energy</span>
+          <h3>BEACON: community and national energy resilience</h3>
+          <p>Coordinating a project funded by Bread for the World that links recommendations for 100% renewable energy in Nepal’s NDC 3.0 with a community energy transition plan in Melamchi Municipality.</p>
+          <div class="skills"><span>Project management</span><span>Stakeholder engagement</span><span>NDC 3.0</span></div>
+          <div class="meta">Prakriti Resources Centre · 2026–</div>
         </article>
       </div>
         </div>
@@ -446,11 +510,12 @@ section.block#experience { padding-bottom: 96px; }
       <div class="title" style="margin-bottom: 28px;">
         <div class="label">Journals</div>
         <h2>Academic publications</h2>
-        <p>Peer-reviewed articles and manuscripts on energy storage, hybrid renewables, energy access and hydrogen markets.</p>
+        <p>Peer-reviewed articles on energy storage, hybrid renewable systems and energy access.</p>
       </div>
       <div class="center" style="margin-top: 0;">
         <a class="btn dark papers-btn" href="publications/" target="_blank" rel="noopener">Papers</a>
         <div class="papers-rule" aria-hidden="true"></div>
+        <p class="ongoing"><strong>Ongoing research:</strong> how fleets of hydrogen electrolysers change the electricity prices they pay, using European day-ahead market data.</p>
       </div>
     </div>
   </section>
@@ -497,14 +562,6 @@ section.block#experience { padding-bottom: 96px; }
             <p>Kathmandu University, 2019–2024 · CGPA 3.4/4.0</p>
             <p>Thesis: EV battery temperature prediction using drive cycles</p>
           </div>
-          <div class="panel">
-            <h3>Tools</h3>
-            <div class="chips">
-              <span>LEAP</span><span>MAED</span><span>HOMER Pro</span><span>Python</span>
-              <span>MATLAB/Simulink</span><span>Techno-economics</span><span>IPCC GHG accounting</span>
-              <span>LCA</span><span>CFD</span><span>SOLIDWORKS</span>
-            </div>
-          </div>
         </div>
       </div>
       <div class="center"><a class="btn dark" href="education-and-experience/" target="_blank" rel="noopener">See full education &amp; experience</a></div>
@@ -519,6 +576,7 @@ section.block#experience { padding-bottom: 96px; }
         <h2>Contact</h2>
         <p><a href="mailto:tb.gokarna@gmail.com">tb.gokarna@gmail.com</a></p>
         <p>Kathmandu, Nepal</p>
+        <p class="lang">Languages: Nepali (native), English (professional)</p>
       </div>
       <nav aria-label="Footer pages">
         <h2>Pages</h2>
