@@ -391,6 +391,21 @@ section.block#interests { padding-top: 88px; }
 .ongoing strong { color: #242321; }
 .foot3 .lang { color: #BDBDBD; font-size: .85rem; font-weight: 400; margin-top: 14px; }
 @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
+
+/* Research interests: larger label, green panel */
+#interests .title .label { font-size: 1.02rem; letter-spacing: .18em; color: #1F5A4C; }
+.pdetail { background: #C7E59B; border-color: #B3D485; box-shadow: 0 24px 44px -32px rgba(47, 74, 20, .55); }
+.pd p, .pd em { color: #33402A; }
+.pd h3, .pd li { color: #1E2617; }
+.ptimer { background: rgba(255, 255, 255, .45); }
+
+/* Panel colour follows the lit pillar */
+.pdetail { background: var(--pbg, #C7E59B); border-color: transparent; transition: background .5s ease; }
+.pdetail.ink-light .pd h3, .pdetail.ink-light .pd li, .pdetail.ink-light .pd-num, .pdetail.ink-light .pcta { color: #fff; }
+.pdetail.ink-light .pd p, .pdetail.ink-light .pd em { color: rgba(255, 255, 255, .92); font-weight: 500; }
+.pdetail.ink-light .pd li::before { background: #fff; }
+.pdetail.ink-light .ptimer span { background: #fff !important; }
+.pdetail.ink-light .ptimer { background: rgba(255, 255, 255, .25); }
 </style>
 </head>
 <body>
@@ -466,12 +481,12 @@ section.block#interests { padding-top: 88px; }
             <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="28" height="20" rx="3"/><path d="M36 20h4v8h-4"/><path d="M22 18l-5 7h7l-4 7"/></svg></span><span class="cnum">01</span><span class="ctitle">Decentralised, storage-backed energy systems</span></span>
             <span class="cbase" aria-hidden="true"></span>
           </button>
-          <button class="col" type="button" style="--c: #24519B; --soft: #BCD2F0;" data-i="1" aria-controls="pd1" aria-pressed="false">
+          <button class="col" type="button" style="--c: #3E939A; --soft: #CDE6E8;" data-i="1" aria-controls="pd1" aria-pressed="false">
             <span class="capital" aria-hidden="true"></span>
             <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="8"/><circle cx="33" cy="24" r="8"/><path d="M23 24h2"/><path d="M12 21v6M18 21v6M12 24h6"/><path d="M30 21v6M36 21v6M30 24h6"/></svg></span><span class="cnum">02</span><span class="ctitle">Power-to-X and green hydrogen</span></span>
             <span class="cbase" aria-hidden="true"></span>
           </button>
-          <button class="col" type="button" style="--c: #5C6B1F; --soft: #DCE5B8;" data-i="2" aria-controls="pd2" aria-pressed="false">
+          <button class="col" type="button" style="--c: #708D23; --soft: #E2EAC8;" data-i="2" aria-controls="pd2" aria-pressed="false">
             <span class="capital" aria-hidden="true"></span>
             <span class="shaft"><span class="cicon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 28"/><path d="M10 38L28 20"/></svg></span><span class="cnum">03</span><span class="ctitle">Environment, waste and climate policy</span></span>
             <span class="cbase" aria-hidden="true"></span>
@@ -481,19 +496,19 @@ section.block#interests { padding-top: 88px; }
           <div class="step2" aria-hidden="true"></div>
         </div>
         <div class="pdetail" aria-live="polite">
-          <div class="pd is-on" id="pd0" style="--c: #1F6A5A;">
+          <div class="pd is-on" id="pd0" style="--c: #1F5A4C;" data-bg="#C7E59B" data-ink="dark">
             <div class="pd-head"><span class="pd-num">01</span><h3>Decentralised, storage-backed energy systems</h3></div>
             <p>Designing and sizing local systems that absorb variable renewables and surplus hydropower.</p>
             <ul><li>Second-life EV battery storage <em>(Journal of Energy Storage)</em></li><li>Review of hybrid renewable systems <em>(Global Energy Interconnection)</em></li><li>Solar irrigation and municipal energy plans</li></ul>
             <a class="pcta" href="publications/" target="_blank" rel="noopener">See the papers <span aria-hidden="true">→</span></a>
           </div>
-          <div class="pd" id="pd1" style="--c: #24519B;" hidden>
+          <div class="pd" id="pd1" style="--c: #22656B;" data-bg="#3E939A" data-ink="light" hidden>
             <div class="pd-head"><span class="pd-num">02</span><h3>Power-to-X and green hydrogen</h3></div>
             <p>Turning surplus electricity into hydrogen and fertiliser, and understanding how electrolysers interact with the electricity markets that power them.</p>
             <ul><li>Green hydrogen and green urea stock-taking for AEPC</li><li>PEM fuel cell humidification experiments, Kathmandu University</li><li>Ongoing: electrolyser economics in European day-ahead markets</li></ul>
             <a class="pcta" href="#work">See the hydrogen work <span aria-hidden="true">→</span></a>
           </div>
-          <div class="pd" id="pd2" style="--c: #5C6B1F;" hidden>
+          <div class="pd" id="pd2" style="--c: #4C6118;" data-bg="#708D23" data-ink="light" hidden>
             <div class="pd-head"><span class="pd-num">03</span><h3>Environment, waste and climate policy</h3></div>
             <p>Judging energy projects on their environmental and social results: emissions, waste, carbon pricing and who benefits.</p>
             <ul><li>Waste-to-energy with IPCC-based GHG accounting</li><li>Carbon pricing and carbon finance for Nepal <em>(UNDP)</em></li><li>Energy access and climate shocks <em>(Energy Policy)</em></li></ul>
@@ -769,6 +784,9 @@ section.block#interests { padding-top: 88px; }
   function show(i) {
     cur = i;
     cols.forEach(function (c, k) { c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var box = wrap.querySelector('.pdetail');
+    box.style.setProperty('--pbg', pds[i].getAttribute('data-bg'));
+    box.classList.toggle('ink-light', pds[i].getAttribute('data-ink') === 'light');
     pds.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('is-on', k === i); if (k === i) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; } });
     timer.style.setProperty('--tc', getComputedStyle(cols[i]).getPropertyValue('--c'));
     timer.classList.remove('run'); void timer.offsetWidth; if (!paused && !reduce) timer.classList.add('run');
